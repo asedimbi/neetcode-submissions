@@ -1,0 +1,21 @@
+class Solution {
+    public int[] topKFrequent(int[] nums, int k) {
+
+        Map<Integer, Integer> freq = new HashMap<>();
+        PriorityQueue<int[]> minHeap = new PriorityQueue<>((a, b) -> Integer.compare(a[1], b[1]));
+
+        for(int n : nums){
+            freq.merge(n, 1, Integer::sum);
+        }
+        
+        for(Map.Entry<Integer, Integer> entry : freq.entrySet()){
+            minHeap.offer(new int[]{entry.getKey(), entry.getValue()});
+
+            if(minHeap.size() > k){
+                minHeap.poll();
+            }
+        }
+
+        return minHeap.stream().mapToInt(entry -> entry[0]).toArray();
+    }
+}
